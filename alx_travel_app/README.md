@@ -146,3 +146,9 @@ http://127.0.0.1:8000/swagger/
 
 ---
 
+## Background Tasks with Celery
+
+1. Install dependencies: `pip install celery django-celery-beat`
+2. Ensure RabbitMQ is installed and running.
+3. Start Celery worker: `celery -A alx_travel_app worker -l info`
+4. Booking creation triggers an asynchronous email notification.

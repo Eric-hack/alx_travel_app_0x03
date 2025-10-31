@@ -11,6 +11,10 @@ class ListingViewSet(viewsets.ModelViewSet):
 class BookingViewSet(viewsets.ModelViewSet):
     queryset = Booking.objects.all()
     serializer_class = BookingSerializer
+    def perform_create(self, serializer):
+        booking = serializer.save()
+        # Trigger the Celery task asynchronously
+        send_booking_email.delay(booking.id, booking.user.email)
 from rest_framework import status, generics
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
